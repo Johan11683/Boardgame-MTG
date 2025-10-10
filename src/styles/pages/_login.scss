@@ -1,0 +1,32 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.page-login {
+  @include flex-center;
+  min-height: 100vh;
+  padding: $space-6;
+
+  &__card {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-2;
+    padding: $space-6;
+    width: min(100%, 420px);
+    box-shadow: $shadow-2;
+  }
+
+  &__title { font-size: $fs-600; margin-bottom: $space-4; }
+
+  &__field {
+    display: grid; gap: $space-2; margin-bottom: $space-4;
+    label { color: $color-muted; font-size: $fs-200; }
+    input {
+      background: #0b1220;
+      border: 1px solid $color-border;
+      padding: 10px 12px; border-radius: $radius-1; color: $color-text;
+      &:focus { @include focus-ring; }
+    }
+  }
+
+  &__error { color: $color-danger; margin-bottom: $space-3; }
+}

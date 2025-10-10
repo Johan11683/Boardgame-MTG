@@ -1,0 +1,13 @@
+@use "./mixins" as *;
+@use "./variables" as *;
+
+.container { @include container(1100px); }
+
+.stack > * + * { margin-top: $space-4; }
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  align-items: center;
+}

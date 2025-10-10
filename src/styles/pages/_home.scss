@@ -1,0 +1,40 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.page-home {
+  @include flex-center;
+  flex-direction: column;
+  text-align: center;
+  min-height: 100vh;
+  background-color: $color-bg;
+  color: $color-text;
+  padding: $space-6;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $space-4;
+  }
+
+  p {
+    max-width: 500px;
+    margin: 0 auto $space-5;
+    line-height: 1.5;
+    font-size: 1.1rem;
+  }
+
+  .btn-login {
+    background-color: $color-primary-hover;
+    color: white;
+    padding: $space-2 $space-4;
+    border-radius: $radius-md;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    display: inline-block;
+
+    &:hover {
+      background-color: $color-primary-hover;
+
+    }
+  }
+}

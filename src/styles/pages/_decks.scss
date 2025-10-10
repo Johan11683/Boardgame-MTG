@@ -1,0 +1,21 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.page-decks {
+  padding: $space-6;
+
+  &__title { font-size: $fs-700; margin-bottom: $space-5; }
+
+  &__list { display: grid; gap: $space-3; }
+
+  &__item {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    padding: $space-4;
+    border-radius: $radius-1;
+    transition: border-color .2s;
+    &:hover { border-color: $color-primary; }
+  }
+
+  &__actions { margin-top: $space-4; }
+}

@@ -1,0 +1,102 @@
+@use "../variables" as *;
+
+/* Surface de jeu : 100% x 50vh, directement sur le fond */
+.table-grid {
+  --gutter: 200px;
+  --gap: #{$space-5};
+  --hand-h: 120px;
+
+  position: relative;
+  width: 100%;
+  height: 50vh;
+  padding: $space-6 $space-6 0;
+
+  display: grid;
+  grid-template-columns: var(--gutter) 1fr var(--gutter);
+  grid-template-rows: 1fr 1fr var(--hand-h);
+  gap: var(--gap);
+}
+
+/* Bande centrale (col 2, lignes 1→2) */
+.center-bands {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: var(--gap);
+  align-items: end;
+}
+
+/* Zones “flex” (créatures / permanents / terrains) : pas de sous-cadre */
+.zone {
+  --scale: 1;
+
+  &__title {
+    font-size: $fs-300;
+    font-weight: 600;
+    color: $color-muted;
+    margin-bottom: $space-2;
+  }
+
+  .zone__grid {
+    transform: scale(var(--scale));
+    transform-origin: bottom center;
+
+    display: grid;
+    grid-template-columns: repeat(6, 120px);
+    grid-auto-rows: 168px;
+    gap: $space-3;
+    justify-content: center;
+  }
+}
+
+/* Cartes génériques */
+.card {
+  border-radius: $radius-md;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  box-shadow: $shadow-1;
+  display: grid;
+  place-items: center;
+
+  &--battlefield { width: 120px; height: 168px; }
+  &--stack       { width: 100%;  height: 100%; }
+  &--hand        { width: 120px; height: 84px; }
+
+  .card__label { color: $color-muted; font-size: $fs-200; }
+}
+
+/* Main : toute la largeur en bas, une seule rangée */
+.hand {
+  grid-column: 1 / span 3;
+  grid-row: 3;
+
+  display: flex;
+  align-items: flex-end;
+  gap: $space-3;
+  padding: $space-3 $space-6;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-top: 1px dashed $color-border;
+  background: linear-gradient(to top, rgba(255,255,255,.02), transparent);
+}
+
+/* Piles fixes : colonnes 1 et 3 sur les 2 premières lignes */
+.pile {
+  header {
+    color: $color-muted;
+    font-size: $fs-200;
+    margin-bottom: $space-2;
+  }
+  .stack {
+    width: 100%;
+    height: calc(100% - 22px);
+  }
+
+  &--commander { grid-column: 1; grid-row: 1; }
+  &--library   { grid-column: 1; grid-row: 2; }
+  &--exile     { grid-column: 3; grid-row: 1; }
+  &--graveyard { grid-column: 3; grid-row: 2; }
+}

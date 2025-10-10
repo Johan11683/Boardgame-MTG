@@ -1,0 +1,24 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+/* d’abord le reset (ne dépend d’aucune variable) */
+@use "./reset";
+
+/* puis la base qui utilise les variables */
+@use "./base";
+
+@use "./layout";
+
+/* components */
+@use "./components/button";
+@use "./components/header";
+@use "./components/footer";
+
+/* pages */
+@use "./pages/home";
+@use "./pages/login";
+@use "./pages/decks";
+@use "./pages/table";
+
+/* utils */
+@use "./utilities/helpers";

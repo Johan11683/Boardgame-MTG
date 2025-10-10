@@ -1,0 +1,45 @@
+@use "../variables" as *;
+
+.site-header {
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+  padding: $space-3 0;
+  box-shadow: $shadow-1;
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__logo {
+      font-weight: 700;
+      color: $color-text;
+      text-decoration: none;
+      font-size: $fs-400;
+    }
+
+    &__links {
+      display: flex;
+      align-items: center;
+      gap: $space-3;
+
+      .btn-link {
+        background: none;
+        border: none;
+        color: $color-text;
+        font-size: $fs-300;
+        cursor: pointer;
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+          color: $color-primary;
+        }
+
+        &.danger:hover {
+          color: $color-danger;
+        }
+      }
+    }
+  }
+}
