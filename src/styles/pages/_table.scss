@@ -1,102 +1,150 @@
 @use "../variables" as *;
 
-/* Surface de jeu : 100% x 50vh, directement sur le fond */
-.table-grid {
-  --gutter: 200px;
-  --gap: #{$space-5};
-  --hand-h: 120px;
+/* =========================================================
+   TABLE BOARD LAYOUT — 40% / 60%
+   ========================================================= */
 
-  position: relative;
+/* Hauteur du header à déduire (ajuste ou remplace dynamiquement en JS) */
+:root {
+  --header-h: 56px;
+}
+
+/* Structure globale */
+html,
+body,
+#__next {
+  height: 100%;
+}
+
+html,
+body {
+  overflow: hidden;
+  background: $color-bg;
+}
+
+/* =========================================================
+   🧩 CONTENEUR GLOBAL : 40% (adversaire) / 60% (joueur)
+   ========================================================= */
+.table {
+  box-sizing: border-box;
   width: 100%;
-  height: 50vh;
-  padding: $space-6 $space-6 0;
-
+  height: calc(100svh - var(--header-h)); // svh pour éviter le bug des barres d’UI mobiles
   display: grid;
-  grid-template-columns: var(--gutter) 1fr var(--gutter);
-  grid-template-rows: 1fr 1fr var(--hand-h);
-  gap: var(--gap);
+  grid-template-rows: 2fr 3fr; // ⬅️ ratio 40/60 exact
+  grid-template-columns: 100%;
+  background: $color-bg;
 }
 
-/* Bande centrale (col 2, lignes 1→2) */
-.center-bands {
-  grid-column: 2;
-  grid-row: 1 / span 2;
+/* =========================================================
+   🎯 ZONE ADVERSE (HAUT)
+   ========================================================= */
+.table__opponent {
+  grid-row: 1;
+  background: $color-bg;
+  border-bottom: 1px solid $color-border;
 
+  /* Debug */
+  outline: 2px solid #ff4d4f;
+  outline-offset: -2px;
+}
+
+/* =========================================================
+   🎮 ZONE JOUEUR (BAS)
+   ========================================================= */
+.table__player {
+  grid-row: 2;
   display: grid;
-  grid-template-rows: 1fr 1fr 1fr;
-  gap: var(--gap);
-  align-items: end;
+  grid-template-columns: 12.5% 75% 12.5%; // 1/8 - 6/8 - 1/8
+  grid-template-rows: 1fr; // une seule ligne, remplit le bas de la grille
+  width: 100%;
+  overflow: hidden;
+  background: $color-bg;
 }
 
-/* Zones “flex” (créatures / permanents / terrains) : pas de sous-cadre */
-.zone {
-  --scale: 1;
-
-  &__title {
-    font-size: $fs-300;
-    font-weight: 600;
-    color: $color-muted;
-    margin-bottom: $space-2;
-  }
-
-  .zone__grid {
-    transform: scale(var(--scale));
-    transform-origin: bottom center;
-
-    display: grid;
-    grid-template-columns: repeat(6, 120px);
-    grid-auto-rows: 168px;
-    gap: $space-3;
-    justify-content: center;
-  }
-}
-
-/* Cartes génériques */
-.card {
-  border-radius: $radius-md;
+/* =========================================================
+   🧱 ZONES LATÉRALES
+   ========================================================= */
+.table__side {
+  overflow: hidden;
   background: $color-surface;
-  border: 1px solid $color-border;
-  box-shadow: $shadow-1;
-  display: grid;
-  place-items: center;
+  border-left: 1px solid $color-border;
+  border-right: 1px solid $color-border;
 
-  &--battlefield { width: 120px; height: 168px; }
-  &--stack       { width: 100%;  height: 100%; }
-  &--hand        { width: 120px; height: 84px; }
-
-  .card__label { color: $color-muted; font-size: $fs-200; }
+  /* Debug */
+  outline: 2px solid #ff4d4f;
+  outline-offset: -2px;
 }
 
-/* Main : toute la largeur en bas, une seule rangée */
-.hand {
-  grid-column: 1 / span 3;
-  grid-row: 3;
+.table__side--left {
+  grid-column: 1;
+  border-left: none;
+}
 
+.table__side--right {
+  grid-column: 3;
+  border-right: none;
+}
+
+/* =========================================================
+   🧩 ZONE CENTRALE
+   ========================================================= */
+.table__center {
+  grid-column: 2;
+  overflow: hidden;
+  background: $color-surface;
+  border-left: 1px solid $color-border;
+  border-right: 1px solid $color-border;
+
+  /* Debug */
+  outline: 2px solid #ff4d4f;
+  outline-offset: -2px;
+}
+
+/* ====== Zone centrale : cadre + 3 lignes x 7 slots (75% hauteur, collé en haut) ====== */
+:root {
+  --slot-gap-x: 12px;   /* espace horizontal entre slots */
+  --slot-gap-y: 16px;   /* espace vertical entre lignes */
+}
+
+.table__center {
   display: flex;
-  align-items: flex-end;
-  gap: $space-3;
-  padding: $space-3 $space-6;
-
-  overflow-x: auto;
-  overflow-y: hidden;
-  border-top: 1px dashed $color-border;
-  background: linear-gradient(to top, rgba(255,255,255,.02), transparent);
+  justify-content: center;  /* centre horizontalement */
+  align-items: flex-start;  /* ⬅️ aligne le contenu en haut */
+  padding: $space-4;
+  position: relative;
 }
 
-/* Piles fixes : colonnes 1 et 3 sur les 2 premières lignes */
-.pile {
-  header {
-    color: $color-muted;
-    font-size: $fs-200;
-    margin-bottom: $space-2;
-  }
-  .stack {
-    width: 100%;
-    height: calc(100% - 22px);
-  }
+/* Cadre global du battlefield : HAUTEUR = 75% de la zone centrale */
+.bf {
+  width: 100%;
+  height: 75%;                  /* 3 lignes = 3/4 du parent */
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  row-gap: var(--slot-gap-y);
 
-  &--commander { grid-column: 1; grid-row: 1; }
-  &--library   { grid-column: 1; grid-row: 2; }
-  &--exile     { grid-column: 3; grid-row: 1; }
-  &--graveyard { grid-column: 3; grid-row: 2; }
+  /* Optionnel : style du cadre (tu peux désactiver si trop voyant) */
+  // border: 2px solid $color-border;
+  // border-radius: $radius-md;
+  // background: rgba(255,255,255,0.02);
+}
+
+/* Chaque ligne contient 7 emplacements fixes (pas de wrap) */
+.bf__row {
+  display: grid;
+  grid-template-columns: repeat(7, max-content);
+  justify-content: center;
+  align-items: stretch;
+  column-gap: var(--slot-gap-x);
+}
+
+/* Emplacement vide (placeholder) */
+.slot {
+  height: 100%;
+  aspect-ratio: 63 / 88;
+  border: 2px dashed $color-border;
+  border-radius: $radius-md;
+  background: rgba(255,255,255,0.03);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.2);
 }
