@@ -1,19 +1,31 @@
 "use client";
 import React from "react";
-// (tu gardes l'import des styles comme tu l'as fait côté global)
+// styles déjà importés globalement
 
 export default function TablePage() {
   return (
     <main className="table">
-      {/* Board adverse */}
+      {/* ==== Board adverse ==== */}
       <section className="table__opponent" aria-label="Board adverse" />
 
-      {/* Mon board */}
+      {/* ==== Mon board ==== */}
       <section className="table__player" aria-label="Mon board">
-        <aside className="table__side table__side--left" aria-label="Zone latérale gauche" />
+        {/* ---- Sidebar gauche ---- */}
+        <aside className="table__side table__side--left" aria-label="Zone latérale gauche">
+          <section className="sideZone">
+            <header className="sideZone__title">Commander</header>
+            <div className="sideZone__box" />
+          </section>
 
-        {/* ====== ZONE CENTRALE ====== */}
+          <section className="sideZone">
+            <header className="sideZone__title">Library</header>
+            <div className="sideZone__box" />
+          </section>
+        </aside>
+
+        {/* ---- Zone centrale ---- */}
         <div className="table__center" aria-label="Zone centrale">
+          {/* === Battlefield (3 lignes x 7 emplacements) === */}
           <div className="bf">
             <div className="bf__row">
               {Array.from({ length: 7 }).map((_, i) => (
@@ -31,10 +43,36 @@ export default function TablePage() {
               ))}
             </div>
           </div>
-        </div>
-        {/* ====== /ZONE CENTRALE ====== */}
 
-        <aside className="table__side table__side--right" aria-label="Zone latérale droite" />
+          {/* === Main (moitié visible + hover zoom) === */}
+          <div className="hand" aria-label="Main du joueur">
+            <div className="hand__row">
+              {Array.from({ length: 7 }).map((_, i) => (
+                <div key={`h-${i}`} className="handSlot">
+                  <div className="handCard" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* ---- Sidebar droite ---- */}
+        <aside className="table__side table__side--right" aria-label="Zone latérale droite">
+          <section className="sideZone">
+            <header className="sideZone__title">Tokens</header>
+            <div className="sideZone__box" />
+          </section>
+
+          <section className="sideZone">
+            <header className="sideZone__title">Exile</header>
+            <div className="sideZone__box" />
+          </section>
+
+          <section className="sideZone">
+            <header className="sideZone__title">Cemetery</header>
+            <div className="sideZone__box" />
+          </section>
+        </aside>
       </section>
     </main>
   );
